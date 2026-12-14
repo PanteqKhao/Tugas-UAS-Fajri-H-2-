@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda - Toko ATK Maju</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="beranda">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">TA</div>
+        <div>
+          <h1>Toko ATK Maju</h1>
+          <p>Catatan barang dan penjualan harian</p>
+        </div>
+      </div>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" data-page="beranda">Beranda</a></li>
+          <li><a href="barang.html" data-page="barang">Data Barang</a></li>
+          <li><a href="transaksi.html" data-page="transaksi">Transaksi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section aria-labelledby="judul-beranda">
+      <p class="page-desc" id="tanggalHari">Memuat tanggal...</p>
+      <h2 class="page-title" id="judul-beranda">Ringkasan Toko</h2>
+      <p class="page-desc">Pantau kondisi stok dan penjualan toko alat tulis Anda dari satu halaman.</p>
+
+      <div class="cards">
+        <article class="card">
+          <p class="label">Jumlah Barang</p>
+          <p class="value" id="statJenis">0</p>
+          <p class="note">Jenis barang terdaftar</p>
+        </article>
+        <article class="card">
+          <p class="label">Total Stok</p>
+          <p class="value" id="statStok">0</p>
+          <p class="note">Seluruh unit di toko</p>
+        </article>
+        <article class="card warn">
+          <p class="label">Stok Menipis</p>
+          <p class="value" id="statMenipis">0</p>
+          <p class="note">Stok 10 atau kurang</p>
+        </article>
+        <article class="card">
+          <p class="label">Penjualan Hari Ini</p>
+          <p class="value" id="statPenjualan">Rp 0</p>
+          <p class="note" id="statTransaksi">0 transaksi</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="judul-info">
+        <div class="panel-header">
+          <h2 id="judul-info">Yang bisa dilakukan</h2>
+        </div>
+        <ul class="info-list">
+          <li>Mencatat barang baru beserta harga dan stok.</li>
+          <li>Memperbarui stok saat barang datang atau terjual.</li>
+          <li>Mencatat transaksi penjualan dengan perhitungan otomatis.</li>
+          <li>Melihat riwayat dan ringkasan penjualan harian.</li>
+          <li>Menyaring data barang berdasarkan nama atau kategori.</li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="judul-menipis">
+        <div class="panel-header">
+          <h2 id="judul-menipis">Barang Perlu Perhatian</h2>
+          <button type="button" class="btn btn-ghost btn-small" id="btnToggleMenipis">Sembunyikan</button>
+        </div>
+        <div class="table-wrap" id="wrapMenipis">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama Barang</th>
+                <th>Kategori</th>
+                <th>Stok</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabelMenipis">
+              <tr><td colspan="4" class="kosong">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Toko ATK Maju &middot; Aplikasi pencatatan toko alat tulis</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

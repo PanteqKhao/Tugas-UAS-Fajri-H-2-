@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Barang - Toko ATK Maju</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="barang">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">TA</div>
+        <div>
+          <h1>Toko ATK Maju</h1>
+          <p>Catatan barang dan penjualan harian</p>
+        </div>
+      </div>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" data-page="beranda">Beranda</a></li>
+          <li><a href="barang.html" data-page="barang">Data Barang</a></li>
+          <li><a href="transaksi.html" data-page="transaksi">Transaksi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="page-title">Data Barang</h2>
+    <p class="page-desc">Kelola daftar barang, harga, dan stok toko.</p>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="judul-form-barang">
+        <div class="panel-header">
+          <h2 id="judul-form-barang">Form Barang</h2>
+        </div>
+        <div id="pesanBarang" class="pesan" aria-live="polite"></div>
+        <form id="formBarang" novalidate>
+          <input type="hidden" id="barangId">
+          <div class="form-group">
+            <label for="namaBarang">Nama barang</label>
+            <input type="text" id="namaBarang" placeholder="Contoh: Buku tulis Sidu 38" autocomplete="off">
+            <small class="field-error" id="errNama"></small>
+          </div>
+          <div class="form-group">
+            <label for="kategoriBarang">Kategori</label>
+            <select id="kategoriBarang">
+              <option value="">Pilih kategori</option>
+              <option value="Buku">Buku</option>
+              <option value="Pulpen">Pulpen</option>
+              <option value="Pensil">Pensil</option>
+              <option value="Penghapus">Penghapus</option>
+              <option value="Spidol">Spidol</option>
+              <option value="Map">Map</option>
+              <option value="Kertas">Kertas</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+            <small class="field-error" id="errKategori"></small>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hargaBarang">Harga (Rp)</label>
+              <input type="number" id="hargaBarang" min="100" placeholder="5000">
+              <small class="field-error" id="errHarga"></small>
+            </div>
+            <div class="form-group">
+              <label for="stokBarang">Stok</label>
+              <input type="number" id="stokBarang" min="0" placeholder="0">
+              <small class="field-error" id="errStok"></small>
+            </div>
+          </div>
+          <div class="btn-group">
+            <button type="submit" class="btn btn-primary" id="btnSimpanBarang">Simpan barang</button>
+            <button type="button" class="btn btn-ghost" id="btnBatalEdit" style="display:none;">Batal</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="judul-daftar-barang">
+        <div class="panel-header">
+          <h2 id="judul-daftar-barang">Daftar Barang</h2>
+          <span class="badge" id="jumlahData">0 barang</span>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="cariBarang" placeholder="Cari nama barang...">
+          <select id="filterKategori">
+            <option value="semua">Semua kategori</option>
+            <option value="Buku">Buku</option>
+            <option value="Pulpen">Pulpen</option>
+            <option value="Pensil">Pensil</option>
+            <option value="Penghapus">Penghapus</option>
+            <option value="Spidol">Spidol</option>
+            <option value="Map">Map</option>
+            <option value="Kertas">Kertas</option>
+            <option value="Lainnya">Lainnya</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kategori</th>
+                <th>Harga</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelBarang">
+              <tr><td colspan="5" class="kosong">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Toko ATK Maju &middot; Aplikasi pencatatan toko alat tulis</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/barang.js"></script>
+</body>
+</html>

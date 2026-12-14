@@ -1,0 +1,122 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transaksi - Toko ATK Maju</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="transaksi">
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">TA</div>
+        <div>
+          <h1>Toko ATK Maju</h1>
+          <p>Catatan barang dan penjualan harian</p>
+        </div>
+      </div>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="index.html" data-page="beranda">Beranda</a></li>
+          <li><a href="barang.html" data-page="barang">Data Barang</a></li>
+          <li><a href="transaksi.html" data-page="transaksi">Transaksi</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="page-title">Transaksi Penjualan</h2>
+    <p class="page-desc">Catat penjualan dan lihat ringkasan pemasukan.</p>
+
+    <div class="grid-2">
+      <section class="panel" aria-labelledby="judul-form-transaksi">
+        <div class="panel-header">
+          <h2 id="judul-form-transaksi">Catat Penjualan</h2>
+        </div>
+        <div id="pesanTransaksi" class="pesan" aria-live="polite"></div>
+        <form id="formTransaksi" novalidate>
+          <div class="form-group">
+            <label for="tanggalTransaksi">Tanggal</label>
+            <input type="date" id="tanggalTransaksi">
+            <small class="field-error" id="errTanggal"></small>
+          </div>
+          <div class="form-group">
+            <label for="pilihBarang">Barang</label>
+            <select id="pilihBarang">
+              <option value="">Pilih barang</option>
+            </select>
+            <small class="field-error" id="errBarang"></small>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="hargaSatuan">Harga satuan</label>
+              <input type="text" id="hargaSatuan" readonly placeholder="Rp 0">
+            </div>
+            <div class="form-group">
+              <label for="stokTersedia">Stok tersedia</label>
+              <input type="text" id="stokTersedia" readonly placeholder="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="jumlahBeli">Jumlah</label>
+            <input type="number" id="jumlahBeli" min="1" placeholder="1">
+            <small class="field-error" id="errJumlah"></small>
+          </div>
+          <div class="summary-box">
+            <p><span>Total</span> <strong id="totalBayar">Rp 0</strong></p>
+          </div>
+          <div class="btn-group" style="margin-top:14px;">
+            <button type="submit" class="btn btn-primary">Simpan transaksi</button>
+            <button type="reset" class="btn btn-ghost" id="btnResetTransaksi">Bersihkan</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel" aria-labelledby="judul-riwayat">
+        <div class="panel-header">
+          <h2 id="judul-riwayat">Riwayat Penjualan</h2>
+          <button type="button" class="btn btn-ghost btn-small" id="btnToggleLaporan">Lihat ringkasan</button>
+        </div>
+
+        <div class="summary-box" id="detailLaporan">
+          <p><span>Total transaksi</span> <span id="lapTransaksi">0</span></p>
+          <p><span>Barang terjual</span> <span id="lapItem">0</span></p>
+          <p class="total"><span>Total pemasukan</span> <span id="lapPemasukan">Rp 0</span></p>
+        </div>
+
+        <div class="toolbar" style="margin-top:14px;">
+          <input type="date" id="filterTanggal">
+          <button type="button" class="btn btn-ghost btn-small" id="btnSemuaTanggal">Semua tanggal</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Barang</th>
+                <th>Jumlah</th>
+                <th>Total</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelTransaksi">
+              <tr><td colspan="5" class="kosong">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>Toko ATK Maju &middot; Aplikasi pencatatan toko alat tulis</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/transaksi.js"></script>
+</body>
+</html>
